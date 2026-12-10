@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Óptica Visión Comunitaria</title>
+  <meta name="description" content="Óptica Visión Comunitaria: exámenes de la vista, lunas y marcos para toda la familia. Ver la vida con una óptica diferente.">
+  <meta name="theme-color" content="#e9eff3">
+  <link rel="icon" href="assets/img/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600&family=Jost:wght@300;400;500&family=Saira:ital,wdth,wght@0,50..125,500..700;1,50..125,500..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <!-- Piezas del logo (redibujado) -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="iris" cx="45%" cy="40%" r="65%">
+        <stop offset="0" stop-color="#ececec"/>
+        <stop offset=".55" stop-color="#c4c4c4"/>
+        <stop offset="1" stop-color="#9d9d9d"/>
+      </radialGradient>
+      <symbol id="s-arco" viewBox="0 0 120 108"><path fill="#1592d6" d="M8 58 A52 52 0 0 1 112 58 A52 42 0 0 0 8 58 Z"/></symbol>
+      <symbol id="s-iris" viewBox="0 0 120 108"><circle cx="60" cy="62" r="26" fill="url(#iris)"/></symbol>
+      <symbol id="s-manos" viewBox="0 0 120 108">
+        <g fill="#1592d6">
+          <path d="M10 66 C8 60 12 56 16 60 C18 63 19 66 20 70 C26 82 38 88 52 88 C55 88 58 89 58 92 C58 95 55 97 50 97 C28 96 12 82 10 66 Z"/>
+          <path transform="translate(120 0) scale(-1 1)" d="M10 66 C8 60 12 56 16 60 C18 63 19 66 20 70 C26 82 38 88 52 88 C55 88 58 89 58 92 C58 95 55 97 50 97 C28 96 12 82 10 66 Z"/>
+        </g>
+      </symbol>
+      <symbol id="s-pupila" viewBox="0 0 120 108">
+        <circle cx="60" cy="62" r="12" fill="#3b3b3e"/>
+        <circle cx="55.5" cy="57.5" r="3" fill="#fff" opacity=".9"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="fondo-pagina" aria-hidden="true"></div>
+
+  <!-- ============ Carga: el foróptero gradúa la vista ============ -->
+  <div class="carga" id="carga">
+    <div class="niebla" aria-hidden="true"></div>
+    <div class="escena">
+      <div class="lente" aria-hidden="true">
+        <div class="fondo"></div>
+        <div class="capas" id="capas"></div>
+        <div class="cristal cristal-1"><span class="brillo"></span></div>
+        <div class="cristal cristal-2"><span class="brillo"></span></div>
+        <div class="cristal cristal-3"><span class="brillo"></span></div>
+      </div>
+      <div class="lectura">
+        <p class="estado" id="estado" role="status">Ajustando su graduación</p>
+        <div class="dial" aria-hidden="true">
+          <span class="dial-et">ESF</span>
+          <span class="valor" id="valor">−3.00</span>
+          <span class="dial-et">D</span>
+        </div>
+        <div class="regla" aria-hidden="true"><div class="carril" id="carril"><i class="marca-regla"></i></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="parpado arriba" aria-hidden="true"></div>
+  <div class="parpado abajo" aria-hidden="true"></div>
+
+  <template id="logo">
+    <div class="logo">
+      <svg class="ojo" viewBox="0 0 120 108" aria-hidden="true">
+        <use href="#s-arco"/><use href="#s-iris"/>
+        <g class="pupila"><use href="#s-pupila"/></g>
+        <use href="#s-manos"/>
+      </svg>
+      <div class="nombre">
+        <span class="optica">Óptica</span>
+        <span class="n1">Visión</span>
+        <span class="n2">Comunitaria</span>
+      </div>
+      <p class="lema">Ver la vida con una óptica diferente…</p>
+    </div>
+  </template>
+
+  <!-- ============ Sitio ============ -->
+  <div class="sitio" id="sitio">
+    <header class="barra">
+      <a class="barra-marca" href="#inicio"><svg class="barra-ojo" viewBox="0 0 120 108" aria-hidden="true"><use href="#s-arco"/><use href="#s-iris"/><use href="#s-pupila"/><use href="#s-manos"/></svg><span>Óptica Visión Comunitaria</span></a>
+      <div class="barra-der">
+        <a class="barra-agenda" href="#contacto">Agendar cita</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-num" aria-hidden="true">08</span> Menú <span class="menu-puntos" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="Menú" hidden>
+      <ol>
+        <li><a href="#inicio"><span>01</span>Inicio</a></li>
+        <li><a href="#nosotros"><span>02</span>Nosotros</a></li>
+        <li><a href="#marcos"><span>03</span>Marcos</a></li>
+        <li><a href="#piezas"><span>04</span>Anatomía</a></li>
+        <li><a href="#lunas"><span>05</span>Tecnologías</a></li>
+        <li><a href="#tipos"><span>06</span>Tipos de lunas</a></li>
+        <li><a href="#servicios"><span>07</span>Servicios</a></li>
+        <li><a href="#contacto"><span>08</span>Contacto</a></li>
+      </ol>
+      <p class="menu-lema">Ver la vida con una óptica diferente…</p>
+    </nav>
+
+    <nav class="capitulos" aria-label="Capítulos">
+      <a href="#inicio" data-cap="inicio"><span class="cap-l">Inicio</span><span class="cap-n">01</span></a>
+      <a href="#nosotros" data-cap="nosotros"><span class="cap-l">Nosotros</span><span class="cap-n">02</span></a>
+      <a href="#marcos" data-cap="marcos"><span class="cap-l">Marcos</span><span class="cap-n">03</span></a>
+      <a href="#piezas" data-cap="piezas"><span class="cap-l">Anatomía</span><span class="cap-n">04</span></a>
+      <a href="#lunas" data-cap="lunas"><span class="cap-l">Tecnologías</span><span class="cap-n">05</span></a>
+      <a href="#tipos" data-cap="tipos"><span class="cap-l">Tipos de lunas</span><span class="cap-n">06</span></a>
+      <a href="#servicios" data-cap="servicios"><span class="cap-l">Servicios</span><span class="cap-n">07</span></a>
+      <a href="#contacto" data-cap="contacto"><span class="cap-l">Contacto</span><span class="cap-n">08</span></a>
+    </nav>
+
+    <main>
+      <!-- 01 Inicio: la foto se ve borrosa y una lupa en forma de luna la enfoca -->
+      <section class="hero" id="inicio" data-sec="inicio">
+        <h1 class="oculto">Óptica Visión Comunitaria</h1>
+        <div class="hero-logo">
+          <span class="regla-fina"></span>
+          <div class="logo-fila" aria-hidden="true">
+            <svg class="logo-ojo" viewBox="0 0 120 108"><use href="#s-arco"/><use href="#s-iris"/><use href="#s-pupila"/><use href="#s-manos"/></svg>
+            <div class="logo-nombre"><span class="lg-optica">Óptica</span><span class="lg-1">Visión</span><span class="lg-2">Comunitaria</span></div>
+          </div>
+          <span class="regla-fina"></span>
+          <p class="hero-lema">Ver la vida con una óptica diferente</p>
+        </div>
+        <div class="hero-foto" id="heroFoto">
+          <img class="hero-borrosa" src="assets/img/fotos/portada-borrosa.webp" width="600" height="900" alt="" fetchpriority="high">
+          <div class="hero-nitida"><picture><source type="image/avif" srcset="assets/img/fotos/portada-1000.avif 1000w, assets/img/fotos/portada-1800.avif 1800w, assets/img/fotos/portada-2600.avif 2600w" sizes="(max-width: 860px) 130vw, 60vw"><img src="assets/img/fotos/portada-1800.webp" srcset="assets/img/fotos/portada-1000.webp 1000w, assets/img/fotos/portada-1800.webp 1800w, assets/img/fotos/portada-2600.webp 2600w" sizes="(max-width: 860px) 130vw, 60vw" width="2600" height="3901" alt="Hombre sonriente con lentes de montura rectangular azul" decoding="async"></picture></div>
+          <div class="lupa" aria-hidden="true"><div class="lupa-in"><picture><source type="image/avif" srcset="assets/img/fotos/portada-1000.avif 1000w, assets/img/fotos/portada-1800.avif 1800w, assets/img/fotos/portada-2600.avif 2600w" sizes="(max-width: 860px) 130vw, 60vw"><img src="assets/img/fotos/portada-1800.webp" srcset="assets/img/fotos/portada-1000.webp 1000w, assets/img/fotos/portada-1800.webp 1800w, assets/img/fotos/portada-2600.webp 2600w" sizes="(max-width: 860px) 130vw, 60vw" width="2600" height="3901" alt="" decoding="async"></picture></div></div>
+          <p class="hero-pista" aria-hidden="true">Mueva el cursor sobre la foto</p>
+        </div>
+        <a class="desliza" href="#nosotros"><span class="desliza-flecha" aria-hidden="true">↓</span>Descubrir</a>
+      </section>
+
+      <!-- 02 Nosotros -->
+      <section class="capitulo intro" id="nosotros" data-sec="nosotros">
+        <div class="intro-txt">
+          <p class="etiqueta">02 — Nosotros</p>
+          <h2 class="display" data-split>Salud visual con atención cercana y profesional.</h2>
+          <p class="texto">Exámenes de la vista, lunas y monturas para toda la familia. Le explicamos cada paso y le recomendamos la solución que mejor se adapta a su visión y a su presupuesto.</p>
+        </div>
+        <figure class="marco-foto intro-foto">
+          <div class="marco-in"><picture><source type="image/avif" srcset="assets/img/fotos/nosotros-900.avif 900w, assets/img/fotos/nosotros-1500.avif 1500w, assets/img/fotos/nosotros-2200.avif 2200w" sizes="(max-width: 860px) 100vw, 45vw"><img src="assets/img/fotos/nosotros-1500.webp" srcset="assets/img/fotos/nosotros-900.webp 900w, assets/img/fotos/nosotros-1500.webp 1500w, assets/img/fotos/nosotros-2200.webp 2200w" sizes="(max-width: 860px) 100vw, 45vw" width="2200" height="1467" alt="Niña frente a un foróptero durante un examen de la vista" decoding="async" loading="lazy"></picture></div>
+        </figure>
+      </section>
+
+      <!-- 03 Colección: en escritorio queda fija y el scroll pasa de un estilo al siguiente -->
+      <section class="coleccion" id="marcos" data-sec="marcos">
+        <div class="col-fijo">
+          <div class="col-cab">
+            <p class="etiqueta">03 — Colección</p>
+            <h2 class="display" data-split>Seis estilos de montura.</h2>
+          </div>
+          <div class="col-lista" role="tablist" aria-label="Estilos de montura" aria-orientation="vertical">
+            <button role="tab" id="m-0" aria-selected="true" aria-controls="colPanel"><span>01</span>Redondo</button>
+            <button role="tab" id="m-1" aria-selected="false" aria-controls="colPanel" tabindex="-1"><span>02</span>Cat-eye</button>
+            <button role="tab" id="m-2" aria-selected="false" aria-controls="colPanel" tabindex="-1"><span>03</span>Rectangular</button>
+            <button role="tab" id="m-3" aria-selected="false" aria-controls="colPanel" tabindex="-1"><span>04</span>Browline</button>
+            <button role="tab" id="m-4" aria-selected="false" aria-controls="colPanel" tabindex="-1"><span>05</span>Geométrico</button>
+            <button role="tab" id="m-5" aria-selected="false" aria-controls="colPanel" tabindex="-1"><span>06</span>Transparente</button>
+          </div>
+          <div class="col-fotos" id="colFotos">
+            <div class="col-foto" data-i="0"><div class="col-foto-in"><picture><source type="image/avif" srcset="assets/img/fotos/redondo-700.avif 700w, assets/img/fotos/redondo-1200.avif 1200w, assets/img/fotos/redondo-1800.avif 1800w" sizes="(max-width: 860px) 70vw, 34vw"><img src="assets/img/fotos/redondo-1200.webp" srcset="assets/img/fotos/redondo-700.webp 700w, assets/img/fotos/redondo-1200.webp 1200w, assets/img/fotos/redondo-1800.webp 1800w" sizes="(max-width: 860px) 70vw, 34vw" width="1800" height="2700" alt="Mujer con lentes de montura redonda negra" decoding="async"></picture></div></div>
+            <div class="col-foto" data-i="1"><div class="col-foto-in"><picture><source type="image/avif" srcset="assets/img/fotos/cateye-700.avif 700w, assets/img/fotos/cateye-1200.avif 1200w, assets/img/fotos/cateye-1800.avif 1800w" sizes="(max-width: 860px) 70vw, 34vw"><img src="assets/img/fotos/cateye-1200.webp" srcset="assets/img/fotos/cateye-700.webp 700w, assets/img/fotos/cateye-1200.webp 1200w, assets/img/fotos/cateye-1800.webp 1800w" sizes="(max-width: 860px) 70vw, 34vw" width="1800" height="2700" alt="Mujer con lentes cat-eye de color fucsia" decoding="async" loading="lazy"></picture></div></div>
+            <div class="col-foto" data-i="2"><div class="col-foto-in"><picture><source type="image/avif" srcset="assets/img/fotos/rectangular-700.avif 700w, assets/img/fotos/rectangular-1200.avif 1200w, assets/img/fotos/rectangular-1800.avif 1800w" sizes="(max-width: 860px) 70vw, 34vw"><img src="assets/img/fotos/rectangular-1200.webp" srcset="assets/img/fotos/rectangular-700.webp 700w, assets/img/fotos/rectangular-1200.webp 1200w, assets/img/fotos/rectangular-1800.webp 1800w" sizes="(max-width: 860px) 70vw, 34vw" width="1800" height="2701" alt="Hombre con lentes de montura rectangular negra" decoding="async" loading="lazy"></picture></div></div>
+            <div class="col-foto" data-i="3"><div class="col-foto-in"><picture><source type="image/avif" srcset="assets/img/fotos/browline-700.avif 700w, assets/img/fotos/browline-1200.avif 1200w, assets/img/fotos/browline-1800.avif 1800w" sizes="(max-width: 860px) 70vw, 34vw"><img src="assets/img/fotos/browline-1200.webp" srcset="assets/img/fotos/browline-700.webp 700w, assets/img/fotos/browline-1200.webp 1200w, assets/img/fotos/browline-1800.webp 1800w" sizes="(max-width: 860px) 70vw, 34vw" width="1800" height="2700" alt="Joven con lentes browline: ceja oscura arriba y aro metálico abajo" decoding="async" loading="lazy"></picture></div></div>
+            <div class="col-foto" data-i="4"><div class="col-foto-in"><picture><source type="image/avif" srcset="assets/img/fotos/geometrico-700.avif 700w, assets/img/fotos/geometrico-1200.avif 1200w, assets/img/fotos/geometrico-1800.avif 1800w" sizes="(max-width: 860px) 70vw, 34vw"><img src="assets/img/fotos/geometrico-1200.webp" srcset="assets/img/fotos/geometrico-700.webp 700w, assets/img/fotos/geometrico-1200.webp 1200w, assets/img/fotos/geometrico-1800.webp 1800w" sizes="(max-width: 860px) 70vw, 34vw" width="1800" height="2701" alt="Mujer con lentes de montura geométrica celeste" decoding="async" loading="lazy"></picture></div></div>
+            <div class="col-foto" data-i="5"><div class="col-foto-in"><picture><source type="image/avif" srcset="assets/img/fotos/transparente-700.avif 700w, assets/img/fotos/transparente-1200.avif 1200w, assets/img/fotos/transparente-1800.avif 1800w" sizes="(max-width: 860px) 70vw, 34vw"><img src="assets/img/fotos/transparente-1200.webp" srcset="assets/img/fotos/transparente-700.webp 700w, assets/img/fotos/transparente-1200.webp 1200w, assets/img/fotos/transparente-1800.webp 1800w" sizes="(max-width: 860px) 70vw, 34vw" width="1800" height="2700" alt="Mujer con lentes de montura transparente" decoding="async" loading="lazy"></picture></div></div>
+            <span class="col-cuenta" aria-hidden="true"><b id="colCuenta">01</b> / 06</span>
+          </div>
+          <div class="col-info" id="colPanel" role="tabpanel" aria-labelledby="m-0" aria-live="polite">
+            <h3 class="col-nombre" id="colNombre">Redondo</h3>
+            <p class="col-frase" id="colFrase"></p>
+            <dl class="col-datos">
+              <div><dt>Material</dt><dd id="colMaterial"></dd></div>
+              <div><dt>Recomendado para</dt><dd id="colCara"></dd></div>
+            </dl>
+            <div class="col-flechas">
+              <button class="circulo" id="colPrev" type="button" aria-label="Estilo anterior">←</button>
+              <button class="circulo" id="colNext" type="button" aria-label="Estilo siguiente">→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 Anatomía: el scroll acerca la foto a cada pieza -->
+      <section class="piezas" id="piezas" data-sec="piezas">
+        <div class="piezas-fijo">
+          <div class="piezas-txt">
+            <p class="etiqueta">04 — Anatomía de un lente</p>
+            <h2 class="display" data-split>Cada pieza cumple una función.</h2>
+            <ol class="partes" id="partes">
+            <li data-p="0"><span class="parte-n">01</span><div><h3>Luna graduada</h3><p>El cristal tallado con su medida exacta.</p></div></li>
+            <li data-p="1"><span class="parte-n">02</span><div><h3>Aro</h3><p>Rodea la luna y la mantiene en su lugar.</p></div></li>
+            <li data-p="2"><span class="parte-n">03</span><div><h3>Puente</h3><p>Une los dos aros y apoya el lente sobre la nariz.</p></div></li>
+            <li data-p="3"><span class="parte-n">04</span><div><h3>Plaquetas</h3><p>Apoyos blandos que reparten el peso sobre la nariz.</p></div></li>
+            <li data-p="4"><span class="parte-n">05</span><div><h3>Bisagra</h3><p>Permite abrir y cerrar las varillas.</p></div></li>
+            <li data-p="5"><span class="parte-n">06</span><div><h3>Varilla</h3><p>Sostiene el lente detrás de las orejas.</p></div></li>
+            </ol>
+          </div>
+          <div class="piezas-visor">
+            <div class="lienzo" id="lienzo">
+              <picture><source type="image/avif" srcset="assets/img/fotos/anatomia-1200.avif 1200w, assets/img/fotos/anatomia-2000.avif 2000w, assets/img/fotos/anatomia-2800.avif 2800w" sizes="(max-width: 860px) 260vw, 150vw"><img src="assets/img/fotos/anatomia-2000.webp" srcset="assets/img/fotos/anatomia-1200.webp 1200w, assets/img/fotos/anatomia-2000.webp 2000w, assets/img/fotos/anatomia-2800.webp 2800w" sizes="(max-width: 860px) 260vw, 150vw" width="2800" height="2336" alt="Lentes de montura metálica negra con puente dorado, vistos de frente" decoding="async" loading="lazy"></picture>
+              <span class="punto" data-p="0" style="left:37.0%;top:58.0%"><i></i><b>Luna graduada</b></span>
+              <span class="punto" data-p="1" style="left:33.0%;top:63.5%"><i></i><b>Aro</b></span>
+              <span class="punto" data-p="2" style="left:50.0%;top:46.7%"><i></i><b>Puente</b></span>
+              <span class="punto" data-p="3" style="left:53.2%;top:50.5%"><i></i><b>Plaquetas</b></span>
+              <span class="punto" data-p="4" style="left:79.0%;top:46.6%"><i></i><b>Bisagra</b></span>
+              <span class="punto" data-p="5" style="left:67.0%;top:48.0%"><i></i><b>Varilla</b></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Tecnologías -->
+      <section class="capitulo lunas" id="lunas" data-sec="lunas">
+        <div class="lunas-cab">
+          <p class="etiqueta">05 — Tecnologías de las lunas</p>
+          <h2 class="display" data-split>Tecnología en cada luna.</h2>
+          <p class="texto">Deslice la línea sobre cada foto y compare lo que se ve sin tratamiento y con él.</p>
+        </div>
+        <!-- Comparador: a la izquierda sin tratamiento, a la derecha con él -->
+        <div class="visor" id="visor">
+          <div class="par" data-luna="ar">
+            <picture><source type="image/avif" srcset="assets/img/fotos/antirreflejo-sin-1000.avif 1000w, assets/img/fotos/antirreflejo-sin-1800.avif 1800w" sizes="(max-width: 860px) 100vw, 48vw"><img class="par-sin" src="assets/img/fotos/antirreflejo-sin-1800.webp" srcset="assets/img/fotos/antirreflejo-sin-1000.webp 1000w, assets/img/fotos/antirreflejo-sin-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 48vw" width="1800" height="1201" alt="Vista de una calle de noche con luces a través de una luna sin tratamiento" decoding="async" loading="lazy"></picture>
+            <div class="par-con"><div class="par-con-in"><picture><source type="image/avif" srcset="assets/img/fotos/antirreflejo-con-1000.avif 1000w, assets/img/fotos/antirreflejo-con-1800.avif 1800w" sizes="(max-width: 860px) 100vw, 48vw"><img src="assets/img/fotos/antirreflejo-con-1800.webp" srcset="assets/img/fotos/antirreflejo-con-1000.webp 1000w, assets/img/fotos/antirreflejo-con-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 48vw" width="1800" height="1201" alt="La misma vista con antirreflejo" decoding="async" loading="lazy"></picture></div></div>
+            <span class="par-et par-et-sin">Sin tratamiento</span><span class="par-et par-et-con">Con antirreflejo</span>
+          </div>
+          <div class="par" data-luna="azul">
+            <picture><source type="image/avif" srcset="assets/img/fotos/luzazul-sin-1000.avif 1000w, assets/img/fotos/luzazul-sin-1800.avif 1800w" sizes="(max-width: 860px) 100vw, 48vw"><img class="par-sin" src="assets/img/fotos/luzazul-sin-1800.webp" srcset="assets/img/fotos/luzazul-sin-1000.webp 1000w, assets/img/fotos/luzazul-sin-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 48vw" width="1800" height="1201" alt="Vista de una laptop encendida en un cuarto oscuro a través de una luna sin tratamiento" decoding="async" loading="lazy"></picture>
+            <div class="par-con"><div class="par-con-in"><picture><source type="image/avif" srcset="assets/img/fotos/luzazul-con-1000.avif 1000w, assets/img/fotos/luzazul-con-1800.avif 1800w" sizes="(max-width: 860px) 100vw, 48vw"><img src="assets/img/fotos/luzazul-con-1800.webp" srcset="assets/img/fotos/luzazul-con-1000.webp 1000w, assets/img/fotos/luzazul-con-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 48vw" width="1800" height="1201" alt="La misma vista con filtro de luz azul" decoding="async" loading="lazy"></picture></div></div>
+            <span class="par-et par-et-sin">Sin tratamiento</span><span class="par-et par-et-con">Con filtro de luz azul</span>
+          </div>
+          <div class="par" data-luna="foto">
+            <picture><source type="image/avif" srcset="assets/img/fotos/fotocromatica-sin-1000.avif 1000w, assets/img/fotos/fotocromatica-sin-1800.avif 1800w" sizes="(max-width: 860px) 100vw, 48vw"><img class="par-sin" src="assets/img/fotos/fotocromatica-sin-1800.webp" srcset="assets/img/fotos/fotocromatica-sin-1000.webp 1000w, assets/img/fotos/fotocromatica-sin-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 48vw" width="1800" height="1351" alt="Vista de una calle a pleno sol a través de una luna sin tratamiento" decoding="async" loading="lazy"></picture>
+            <div class="par-con"><div class="par-con-in"><picture><source type="image/avif" srcset="assets/img/fotos/fotocromatica-con-1000.avif 1000w, assets/img/fotos/fotocromatica-con-1800.avif 1800w" sizes="(max-width: 860px) 100vw, 48vw"><img src="assets/img/fotos/fotocromatica-con-1800.webp" srcset="assets/img/fotos/fotocromatica-con-1000.webp 1000w, assets/img/fotos/fotocromatica-con-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 48vw" width="1800" height="1351" alt="La misma vista con luna fotocromática" decoding="async" loading="lazy"></picture></div></div>
+            <span class="par-et par-et-sin">Sin tratamiento</span><span class="par-et par-et-con">Con luna fotocromática</span>
+          </div>
+          <div class="par" data-luna="pol">
+            <picture><source type="image/avif" srcset="assets/img/fotos/polarizada-sin-1000.avif 1000w, assets/img/fotos/polarizada-sin-1800.avif 1800w" sizes="(max-width: 860px) 100vw, 48vw"><img class="par-sin" src="assets/img/fotos/polarizada-sin-1800.webp" srcset="assets/img/fotos/polarizada-sin-1000.webp 1000w, assets/img/fotos/polarizada-sin-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 48vw" width="1800" height="1201" alt="Vista de el mar con el sol reflejado a través de una luna sin tratamiento" decoding="async" loading="lazy"></picture>
+            <div class="par-con"><div class="par-con-in"><picture><source type="image/avif" srcset="assets/img/fotos/polarizada-con-1000.avif 1000w, assets/img/fotos/polarizada-con-1800.avif 1800w" sizes="(max-width: 860px) 100vw, 48vw"><img src="assets/img/fotos/polarizada-con-1800.webp" srcset="assets/img/fotos/polarizada-con-1000.webp 1000w, assets/img/fotos/polarizada-con-1800.webp 1800w" sizes="(max-width: 860px) 100vw, 48vw" width="1800" height="1201" alt="La misma vista con luna polarizada" decoding="async" loading="lazy"></picture></div></div>
+            <span class="par-et par-et-sin">Sin tratamiento</span><span class="par-et par-et-con">Con luna polarizada</span>
+          </div>
+          <div class="divisor" id="divisor" role="slider" tabindex="0" aria-label="Comparar sin y con tratamiento" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Mitad con tratamiento"><span class="divisor-asa" aria-hidden="true">‹ ›</span></div>
+          <p class="visor-pista" aria-hidden="true">Arrastre para comparar</p>
+        </div>
+        <div class="tec-tabs" role="tablist" aria-label="Tecnología de la luna">
+          <button role="tab" id="tt-ar" data-luna="ar" aria-controls="tec-ar" aria-selected="true">Antirreflejo</button>
+          <button role="tab" id="tt-azul" data-luna="azul" aria-controls="tec-azul" aria-selected="false" tabindex="-1">Luz azul</button>
+          <button role="tab" id="tt-foto" data-luna="foto" aria-controls="tec-foto" aria-selected="false" tabindex="-1">Fotocromática</button>
+          <button role="tab" id="tt-pol" data-luna="pol" aria-controls="tec-pol" aria-selected="false" tabindex="-1">Polarizada</button>
+        </div>
+        <article class="tec activa" id="tec-ar" data-luna="ar">
+          <span class="rombo" aria-hidden="true"><span>1</span></span>
+          <h3 class="display-s">Antirreflejo</h3>
+          <p>Elimina los reflejos de la superficie de la luna. Mejora el contraste de noche y frente a pantallas, y en las fotografías se aprecian sus ojos, no un destello.</p>
+          <p class="tec-mira">Compare: sin antirreflejo aparecen destellos y velos de luz sobre la calle.</p>
+          <p class="tec-ideal">Conducir de noche, trabajar con computadora y el uso diario.</p>
+        </article>
+        <article class="tec" id="tec-azul" data-luna="azul">
+          <span class="rombo" aria-hidden="true"><span>2</span></span>
+          <h3 class="display-s">Filtro de luz azul</h3>
+          <p>Filtra parte de la luz azul-violeta que emiten las pantallas y la iluminación LED. Por ello, su reflejo presenta un tono azulado.</p>
+          <p class="tec-mira">Compare: con el filtro, la luz de la pantalla se vuelve más cálida y suave.</p>
+          <p class="tec-ideal">Quienes pasan muchas horas frente al celular o la computadora.</p>
+        </article>
+        <article class="tec" id="tec-foto" data-luna="foto">
+          <span class="rombo" aria-hidden="true"><span>3</span></span>
+          <h3 class="display-s">Fotocromáticas</h3>
+          <p>Se oscurecen con la luz solar y se aclaran en interiores. Un solo par para toda la jornada.</p>
+          <p class="tec-mira">Compare: bajo el sol, la luna se oscurece y deja de deslumbrar.</p>
+          <p class="tec-ideal">Quienes alternan con frecuencia entre exteriores e interiores.</p>
+        </article>
+        <article class="tec" id="tec-pol" data-luna="pol">
+          <span class="rombo" aria-hidden="true"><span>4</span></span>
+          <h3 class="display-s">Polarizadas</h3>
+          <p>Bloquean el resplandor que reflejan el agua, el asfalto mojado o la nieve. Los colores se perciben con mayor nitidez y la vista se fatiga menos.</p>
+          <p class="tec-mira">Compare: el resplandor del sol sobre el agua desaparece y el mar recupera su color.</p>
+          <p class="tec-ideal">Conducir, actividades acuáticas y deportes al aire libre.</p>
+        </article>
+      </section>
+
+      <!-- 06 Tipos de lunas -->
+      <section class="capitulo tipos" id="tipos" data-sec="fuera">
+        <p class="etiqueta">06 — Tipos de lunas</p>
+        <h2 class="display" data-split>Una solución para cada distancia.</h2>
+        <div class="tabs" role="tablist" aria-label="Tipo de luna">
+          <button role="tab" id="t-mono" aria-selected="true" aria-controls="tipoPanel" data-tipo="mono">Monofocal</button>
+          <button role="tab" id="t-bi" aria-selected="false" aria-controls="tipoPanel" data-tipo="bi" tabindex="-1">Bifocal</button>
+          <button role="tab" id="t-pro" aria-selected="false" aria-controls="tipoPanel" data-tipo="pro" tabindex="-1">Progresiva</button>
+          <button role="tab" id="t-ocu" aria-selected="false" aria-controls="tipoPanel" data-tipo="ocu" tabindex="-1">Ocupacional</button>
+        </div>
+        <div class="tipo-panel" id="tipoPanel" role="tabpanel" aria-labelledby="t-mono">
+          <p class="texto" id="tipoTxt">Una sola graduación en toda la luna. Corrige una distancia: de lejos o de cerca.</p>
+          <ul class="zonas" id="tipoZonas">
+            <li data-z="lejos"><span class="zona-n">Lejos</span><span class="zona-e">Sí</span></li>
+            <li data-z="inter"><span class="zona-n">Intermedio</span><span class="zona-e">—</span></li>
+            <li data-z="cerca"><span class="zona-n">Cerca</span><span class="zona-e">—</span></li>
+          </ul>
+          <p class="tipo-ideal" id="tipoIdeal">Miopía, hipermetropía, astigmatismo o lentes de lectura.</p>
+        </div>
+      </section>
+
+      <!-- 07 Servicios -->
+      <section class="capitulo servicios" id="servicios" data-sec="fuera">
+        <p class="etiqueta">07 — Servicios</p>
+        <h2 class="display" data-split>Atención integral para su salud visual.</h2>
+        <ul class="divisiones">
+          <li>
+            <h3 class="div-et">Examen de la vista</h3>
+            <p class="div-txt">Evaluación completa de su visión, con una explicación clara de los resultados.</p>
+            <a class="div-link" href="#contacto">Agendar cita <span class="circulo" aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <h3 class="div-et">Lunas graduadas</h3>
+            <p class="div-txt">Monofocales, bifocales y progresivas, con el tratamiento adecuado para usted.</p>
+            <a class="div-link" href="#lunas">Ver tecnologías <span class="circulo" aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <h3 class="div-et">Marcos</h3>
+            <p class="div-txt">Asesoría para elegir la montura que mejor se adapta a su rostro y a su rutina.</p>
+            <a class="div-link" href="#marcos">Ver colección <span class="circulo" aria-hidden="true">→</span></a>
+          </li>
+          <li>
+            <h3 class="div-et">Lentes de contacto y de sol</h3>
+            <p class="div-txt">Adaptación, indicaciones de uso y cuidado, y protección solar para sus ojos.</p>
+            <a class="div-link" href="#contacto">Consultar <span class="circulo" aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 08 Contacto -->
+      <section class="capitulo contacto" id="contacto" data-sec="contacto">
+        <div class="contacto-txt">
+        <p class="etiqueta">08 — Contacto</p>
+        <h2 class="display" data-split>Agende su examen de la vista.</h2>
+        <p class="texto">Escríbanos y le indicaremos los días y horarios disponibles para su cita.</p>
+        <!-- POR CONFIRMAR: poner el número del cliente en href="https://wa.me/<número>" -->
+        <a class="boton" href="#contacto">Contactar por WhatsApp <span class="circulo" aria-hidden="true">→</span></a>
+        <dl class="datos">
+          <div><dt>Dirección</dt><dd class="pendiente">Por confirmar</dd></div>
+          <div><dt>Horario</dt><dd class="pendiente">Por confirmar</dd></div>
+          <div><dt>Teléfono</dt><dd class="pendiente">Por confirmar</dd></div>
+        </dl>
+        </div>
+        <figure class="marco-foto contacto-foto">
+          <div class="marco-in"><picture><source type="image/avif" srcset="assets/img/fotos/contacto-800.avif 800w, assets/img/fotos/contacto-1400.avif 1400w, assets/img/fotos/contacto-2000.avif 2000w" sizes="(max-width: 860px) 100vw, 40vw"><img src="assets/img/fotos/contacto-1400.webp" srcset="assets/img/fotos/contacto-800.webp 800w, assets/img/fotos/contacto-1400.webp 1400w, assets/img/fotos/contacto-2000.webp 2000w" sizes="(max-width: 860px) 100vw, 40vw" width="2000" height="3000" alt="Vitrina iluminada con monturas de lentes" decoding="async" loading="lazy"></picture></div>
+        </figure>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="pie-marca">
+        <svg class="pie-ojo" viewBox="0 0 120 108" aria-hidden="true"><use href="#s-arco"/><use href="#s-iris"/><use href="#s-pupila"/><use href="#s-manos"/></svg>
+        <span>Óptica Visión Comunitaria</span>
+      </div>
+      <p class="pie-lema">Ver la vida con una óptica diferente…</p>
+      <p class="pie-copy">© 2026 Óptica Visión Comunitaria</p>
+    </footer>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/lenis.min.js"></script>
+  <script src="assets/js/carga.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
